@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Resume Ranker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<div class="bg-blur blur1"></div>
+<div class="bg-blur blur2"></div>
+
+<div class="navbar">
+  <div class="logo">AI Resume Ranker</div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#upload">Upload</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="badge">AI Powered ATS Screening Platform</div>
+    <h1>Smart Resume Ranking with AI Analytics</h1>
+    <p>
+      Upload multiple resumes and intelligently rank candidates using ATS scoring,
+      semantic matching, recruiter analytics, and AI-powered insights.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#upload" class="btn">Start Screening</a>
+      <a href="#features" class="btn btn-secondary">Explore Features</a>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h2>95%</h2>
+        <span>ATS Accuracy</span>
+      </div>
+
+      <div class="stat-card">
+        <h2>AI</h2>
+        <span>Semantic Matching</span>
+      </div>
+
+      <div class="stat-card">
+        <h2>Fast</h2>
+        <span>Resume Analysis</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="dashboard-preview">
+      <div class="dashboard-top">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+      </div>
+
+      <div class="analytics-card">
+        <h3>Recruiter Analytics</h3>
+
+        <div class="candidate-row">
+          <div>
+            <strong>John Doe</strong>
+            <p>Backend Developer</p>
+          </div>
+          <span>92%</span>
+        </div>
+
+        <div class="candidate-row">
+          <div>
+            <strong>Sarah AI</strong>
+            <p>ML Engineer</p>
+          </div>
+          <span>88%</span>
+        </div>
+
+        <div class="candidate-row">
+          <div>
+            <strong>Michael Dev</strong>
+            <p>Full Stack Engineer</p>
+          </div>
+          <span>84%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="section-title">
+    <h2>Powerful ATS Features</h2>
+    <p>Everything needed for intelligent AI-based resume screening.</p>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h3>AI Semantic Matching</h3>
+      <p>Understands skill relevance beyond simple keywords.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>ATS Ranking</h3>
+      <p>Automatically ranks candidates based on job requirements.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>Skill Analytics</h3>
+      <p>Visualize missing and matched skills instantly.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>Recruiter Dashboard</h3>
+      <p>Beautiful analytics and interactive candidate insights.</p>
+    </div>
+  </div>
+</section>
+
+<section class="upload-section" id="upload">
+  <div class="upload-card">
+
+    <h2>Upload Resumes</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">
+          {% for m in messages %}
+            <div class="flash-item">{{ m }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('rank') }}" method="post" enctype="multipart/form-data">
+
+      <label>Job Description</label>
+      <textarea id="jd_text" name="jd_text" rows="8" required placeholder="Paste complete job description here..."></textarea>
+
+      <label>Extra Keywords</label>
+      <input id="extra_keywords" name="extra_keywords" type="text" placeholder="docker, kubernetes, java, react">
+
+      <label>AI Similarity Weight</label>
+      <div class="range-box">
+        <input id="alpha" name="alpha" type="range" min="0" max="1" step="0.05" value="0.7" oninput="alphaOut.value = alpha.value">
+        <output id="alphaOut">0.7</output>
+      </div>
+
+      <label>Upload PDF Resumes</label>
+      <div class="file-upload">
+        <input id="resumes" name="resumes" type="file" accept=".pdf" multiple required>
+        <p>Drag & Drop PDF files here</p>
+      </div>
+
+      <button class="btn full-btn" type="submit">Analyze Candidates</button>
+
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>Built using Flask · NLP · TF-IDF · AI ATS Scoring</p>
+</footer>
+
+</body>
+</html>
+

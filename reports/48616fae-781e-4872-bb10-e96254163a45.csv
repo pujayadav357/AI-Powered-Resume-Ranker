@@ -1,0 +1,6 @@
+filename,skills,cosine_similarity,keyword_score,final_score,rank
+Tanisha_Suvarna.pdf,"java, python, ai, machine learning, sql",0.09802794013875808,1.0,0.3686195580971307,1
+Sanjay_Patil_M.pdf,"java, python, react, ai, machine learning, sql, javascript, html, css, mongodb",0.0908713339823169,1.0,0.36360993378762185,2
+Rao_Karthik.pdf,"java, python, ai, machine learning, sql, html, css, mongodb",0.0699512784421643,1.0,0.3489658949095151,3
+Snehil_Kumar.pdf,"java, react, ai, sql, javascript, html, css, mongodb",0.0851456567685868,0.5,0.20960195973801077,4
+Bhoomika_Kumari.pdf,,0.0,0.0,0.0,5

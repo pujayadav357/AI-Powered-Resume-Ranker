@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATS Results</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="results-header">
+
+    <div>
+      <div class="badge">AI ATS Dashboard</div>
+      <h1>Candidate Ranking Results</h1>
+      <p class="subtitle">
+        Smart AI-powered ranking and recruiter analytics.
+      </p>
+    </div>
+
+    <div class="header-buttons">
+      <a class="btn" href="{{ url_for('download', token=token) }}">
+        Download CSV
+      </a>
+
+      <a class="btn btn-secondary" href="{{ url_for('index') }}">
+        Analyze Again
+      </a>
+    </div>
+
+  </div>
+
+  <div class="analytics-grid">
+
+    <div class="analytics-box">
+      <h3>Total Candidates</h3>
+      <h2>{{ results|length }}</h2>
+    </div>
+
+    <div class="analytics-box">
+      <h3>AI Similarity Weight</h3>
+      <h2>{{ '%.2f'|format(alpha|float) }}</h2>
+    </div>
+
+    <div class="analytics-box">
+      <h3>Top Candidate Score</h3>
+      <h2>{{ '%.2f'|format(results[0].final_score * 100) }}%</h2>
+    </div>
+
+  </div>
+
+  <!-- FILTERS -->
+
+  <div class="filter-section">
+
+    <div class="filter-box">
+      <input type="text" id="searchInput" placeholder="Search candidate...">
+    </div>
+
+    <div class="filter-buttons">
+
+      <button class="filter-btn active" onclick="filterCandidates('all', this)">
+        All
+      </button>
+
+      <button class="filter-btn" onclick="filterCandidates('java', this)">
+        Java
+      </button>
+
+      <button class="filter-btn" onclick="filterCandidates('python', this)">
+        Python
+      </button>
+
+      <button class="filter-btn" onclick="filterCandidates('react', this)">
+        React
+      </button>
+
+      <button class="filter-btn" onclick="filterCandidates('ai', this)">
+        AI/ML
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="results-card">
+
+    <div class="table-wrap">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>Rank</th>
+            <th>Candidate</th>
+            <th>ATS Score</th>
+            <th>Similarity</th>
+            <th>Keyword Match</th>
+            <th>Status</th>
+          </tr>
+
+        </thead>
+
+        <tbody id="candidateTable">
+
+          {% for r in results %}
+
+          <tr class="candidate-row-data"
+              data-skills="{{ r.skills | lower }}">
+
+            <td>
+              <div class="rank-badge">
+                #{{ r.rank }}
+              </div>
+            </td>
+
+            <td>
+
+              <div class="candidate-info">
+
+                <strong>{{ r.filename }}</strong>
+
+                <span>{{ r.skills }}</span>
+
+              </div>
+
+            </td>
+
+            <td>
+
+              <div class="score-pill">
+                {{ '%.2f'|format(r.final_score * 100) }}%
+              </div>
+
+            </td>
+
+            <td>
+              {{ '%.2f'|format(r.cosine_similarity * 100) }}%
+            </td>
+
+            <td>
+              {{ '%.2f'|format(r.keyword_score * 100) }}%
+            </td>
+
+            <td>
+
+              {% if r.final_score > 0.8 %}
+
+                <span class="status excellent">
+                  Highly Recommended
+                </span>
+
+              {% elif r.final_score > 0.6 %}
+
+                <span class="status good">
+                  Recommended
+                </span>
+
+              {% else %}
+
+                <span class="status average">
+                  Average Match
+                </span>
+
+              {% endif %}
+
+            </td>
+
+          </tr>
+
+          {% endfor %}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+function filterCandidates(skill, button) {
+
+    let rows = document.querySelectorAll(".candidate-row-data");
+
+    let buttons = document.querySelectorAll(".filter-btn");
+
+    buttons.forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    rows.forEach(row => {
+
+        let skills = row.dataset.skills;
+
+        if (skill === "all") {
+            row.style.display = "";
+        }
+        else if (skills.includes(skill)) {
+            row.style.display = "";
+        }
+        else {
+            row.style.display = "none";
+        }
+
+    });
+}
+
+document.getElementById("searchInput").addEventListener("keyup", function () {
+
+    let value = this.value.toLowerCase();
+
+    let rows = document.querySelectorAll(".candidate-row-data");
+
+    rows.forEach(row => {
+
+        let text = row.innerText.toLowerCase();
+
+        if (text.includes(value)) {
+            row.style.display = "";
+        }
+        else {
+            row.style.display = "none";
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
