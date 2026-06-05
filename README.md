@@ -147,13 +147,4 @@ http://127.0.0.1:5000
 * Internship screening
 * Talent acquisition platforms
 
-## Author
 
-**Sanjay Patil**
-
-Computer Science & Engineering
-Nitte Meenakshi Institute of Technology (NMIT)
-
-## License
-
-This project is developed for educational and research purposes.
